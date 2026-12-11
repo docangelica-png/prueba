@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller 1: Mis pensamientos y emociones</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EBF4FF;font-family:'Segoe UI',system-ui,sans-serif;color:#16325C;padding:24px 12px}
+  .hoja{max-width:780px;margin:0 auto;background:#FFFDF9;border:2.5px solid #D8AB4E;border-radius:26px;padding:30px 28px;box-shadow:0 14px 40px rgba(22,50,92,.12)}
+  .top-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:2px;color:#1D4ED8;text-transform:uppercase}
+  .inp-top{border:1.5px solid #D8AB4E;border-radius:14px;padding:7px 14px;font-size:13.5px;color:#16325C;background:#fff;width:230px}
+  .badge{display:block;width:fit-content;margin:6px auto;background:#FFF8E1;border:1.5px solid #D8AB4E;color:#854D0E;font-size:11px;font-weight:800;padding:4px 14px;border-radius:14px;letter-spacing:1.5px}
+  h1{text-align:center;font-family:Georgia,serif;font-size:2rem;margin:6px 0;color:#16325C}
+  .sub{text-align:center;font-size:14px;color:#475569;max-width:560px;margin:0 auto 22px}
+  .sec{background:#F8FBFF;border:1.5px solid #CBDDF7;border-radius:18px;padding:16px 18px;margin-bottom:16px}
+  .tit{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;color:#16325C;margin-bottom:8px}
+  .num{width:26px;height:26px;border-radius:50%;background:#1D4ED8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+  .emos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 14px}
+  @media(max-width:600px){.emos{grid-template-columns:repeat(3,1fr)}}
+  .emo{background:#fff;border:1.5px solid #CBDDF7;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;transition:.2s}
+  .emo:hover{transform:translateY(-2px);border-color:#D8AB4E}
+  .emo.activa{background:#FFF8E1;border:2px solid #D8AB4E;box-shadow:0 0 14px rgba(216,171,78,.45)}
+  .emo span{display:block;font-size:24px;margin-bottom:4px}
+  .emo small{font-size:11.5px;font-weight:700;color:#16325C}
+  .lbl{display:block;font-size:13.5px;font-weight:700;color:#16325C;margin:10px 0 5px}
+  .campo,textarea{width:100%;border:1.5px solid #CBDDF7;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:#16325C;background:#fff;outline:none}
+  .campo:focus,textarea:focus{border-color:#D8AB4E}
+  textarea{min-height:66px;resize:vertical}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .fila{margin-bottom:8px}
+  .fila label{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px;color:#334155}
+  .div-pag{text-align:center;margin:22px 0 14px;padding-top:14px;border-top:1.5px dashed #D8AB4E}
+  .escala{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .esc-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid #D8AB4E;background:#fff;color:#16325C;font-weight:700;cursor:pointer}
+  .esc-btn.sel{background:#0A1F44;color:#fff}
+  .send-box{margin-top:24px;padding:20px;background:#FFF8E7;border:2px solid #D8AB4E;border-radius:20px;text-align:center}
+  .send-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+  .btn-enviar{background:#0A1F44;color:#fff;border:2px solid #E5A91A;border-radius:24px;padding:13px 36px;font-size:14px;font-weight:800;letter-spacing:.8px;cursor:pointer}
+  .btn-pdf{background:#fff;color:#0A1F44;border:1.5px solid #D8AB4E;border-radius:24px;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;margin-left:8px}
+  @media print{body{background:#fff;padding:0}.hoja{box-shadow:none}.send-box{display:none!important}}
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="top-meta">
+    <div class="kicker">✦ CAPÍTULO 1 • TALLER PRÁCTICO 1</div>
+    <input id="nombre-top" class="inp-top" type="text" placeholder="Escribe tu nombre aquí..." oninput="document.getElementById('p-nom').value=this.value">
+  </div>
+  <div class="badge">🦋 TALLER INTERACTIVO 🦋</div>
+  <h1>Mis pensamientos y emociones</h1>
+  <p class="sub">Un espacio para observar, registrar y comprender cómo piensas, sientes y respondes.</p>
+
+  <div class="sec">
+    <div class="tit"><div class="num">1</div>Mi registro de emociones</div>
+    <p style="font-size:13px;margin:0 0 8px;color:#475569">Toca cómo te sientes hoy para encender tu emoción y escribe qué influyó en tu ánimo:</p>
+    <div class="emos">
+      <div class="emo" onclick="selEmo(this,'Alegre')"><span>😊</span><small>Alegre</small></div>
+      <div class="emo" onclick="selEmo(this,'Tranquila')"><span>😌</span><small>Tranquila</small></div>
+      <div class="emo" onclick="selEmo(this,'Triste')"><span>😢</span><small>Triste</small></div>
+      <div class="emo" onclick="selEmo(this,'Enojada')"><span>😠</span><small>Enojada</small></div>
+      <div class="emo" onclick="selEmo(this,'Ansiosa')"><span>😰</span><small>Ansiosa</small></div>
+      <div class="emo" onclick="selEmo(this,'En calma')"><span>🙂</span><small>En calma</small></div>
+    </div>
+    <label class="lbl">¿Qué ocurrió o qué pensé que me hizo sentir así?</label>
+    <textarea id="t1_motivo" placeholder="Escribe aquí lo que ocurrió o pensaste..."></textarea>
+  </div>
+
+  <div class="sec">
+    <div class="tit"><div class="num">2</div>Identifico mis pensamientos</div>
+    <div class="grid3">
+      <textarea id="p1" placeholder="Pensamiento 1..."></textarea>
+      <textarea id="p2" placeholder="Pensamiento 2..."></textarea>
+      <textarea id="p3" placeholder="Pensamiento 3..."></textarea>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="sec">
+      <div class="tit"><div class="num">3</div>Registro de una situación</div>
+      <div class="fila"><label>Situación (¿Qué pasó?)</label><input type="text" class="campo" id="s1"></div>
+      <div class="fila"><label>Emoción (¿Cómo me sentí?)</label><input type="text" class="campo" id="s2"></div>
+      <div class="fila"><label>Pensamiento (¿Qué pensé?)</label><input type="text" class="campo" id="s3"></div>
+      <div class="fila"><label>Conducta (¿Cómo respondí?)</label><input type="text" class="campo" id="s4"></div>
+      <div class="fila"><label>Conclusión (¿Qué aprendí?)</label><input type="text" class="campo" id="s5"></div>
+    </div>
+
+    <div class="sec">
+      <div class="tit"><div class="num">4</div>Mi lista de autorregulación</div>
+      <div class="fila"><label>Cuando estoy triste...</label><input type="text" class="campo" id="a1"></div>
+      <div class="fila"><label>Cuando estoy ansiosa...</label><input type="text" class="campo" id="a2"></div>
+      <div class="fila"><label>Cuando estoy enojada...</label><input type="text" class="campo" id="a3"></div>
+      <div class="fila"><label>Cuando necesito tranquilidad...</label><input type="text" class="campo" id="a4"></div>
+      <div class="fila"><label>Cuando quiero recargarme de energía...</label><input type="text" class="campo" id="a5"></div>
+    </div>
+  </div>
+
+  <div class="div-pag">
+    <h2 style="margin:0 0 4px;font-size:22px;color:#16325C">MI REGISTRO DE EMOCIONES</h2>
+    <p style="margin:0;font-style:italic;font-size:14px;color:#475569">Aprende a reconocer lo que sientes.</p>
+  </div>
+
+  <div class="sec">
+    <label class="lbl">1. ¿Qué emoción estoy sintiendo?</label>
+    <input type="text" class="campo" id="r1" placeholder="Se llena al tocar una carita arriba o puedes escribirla aquí...">
+    <label class="lbl">2. ¿Qué situación pudo provocar esta emoción?</label>
+    <textarea id="r2" placeholder="Describe la situación..."></textarea>
+    <label class="lbl">3. ¿Con qué intensidad la estoy sintiendo? (0 = ninguna, 10 = máxima)</label>
+    <div class="escala" id="escala"></div>
+    <label class="lbl">4. ¿Qué recuerdo o experiencia relaciono con esta emoción?</label>
+    <textarea id="r4" placeholder="Escribe el recuerdo o experiencia..."></textarea>
+  </div>
+  <div class="send-box">
+    <div style="font-weight:800;color:#6A4848;font-size:15px">✨ Enviar mis respuestas a Angélica ✨</div>
+    <div class="send-row">
+      <input id="p-nom" class="campo" type="text" placeholder="Nombre completo *" style="flex:2;min-width:210px" oninput="document.getElementById('nombre-top').value=this.value">
+      <input id="p-fec" class="campo" type="text" style="flex:1;min-width:120px">
+    </div>
+    <button type="button" class="btn-enviar" onclick="enviarTaller1()">📤 ENVIAR MI TALLER</button>
+    <button type="button" class="btn-pdf" onclick="window.print()">🖨️ Guardar PDF</button>
+    <div id="p-msg" style="margin-top:10px;font-size:13.5px;font-weight:700"></div>
+  </div>
+</div>
+
+<form id="f-mail" method="POST" target="if-mail" style="display:none">
+  <input type="hidden" name="_subject" id="m-sub">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="Taller" value="Taller 1: Mis pensamientos y emociones">
+  <input type="hidden" name="Paciente" id="m-nom">
+  <input type="hidden" name="Fecha" id="m-fec">
+  <textarea name="Respuestas" id="m-res"></textarea>
+</form>
+<iframe name="if-mail" style="display:none"></iframe>
+
+<script>
+let emoSel = '';
+let intSel = '';
+
+window.addEventListener('load', () => {
+  document.getElementById('p-fec').value = new Date().toLocaleDateString('es-CO');
+  const esc = document.getElementById('escala');
+  for (let i = 0; i <= 10; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'esc-btn';
+    b.textContent = i;
+    b.onclick = () => {
+      esc.querySelectorAll('.esc-btn').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      intSel = i + ' de 10';
+    };
+    esc.appendChild(b);
+  }
+});
+
+function selEmo(el, nom) {
+  document.querySelectorAll('.emo').forEach(e => e.classList.remove('activa'));
+  el.classList.add('activa');
+  emoSel = nom;
+  document.getElementById('r1').value = nom;
+}
+
+function enviarTaller1() {
+  const nom = document.getElementById('p-nom').value.trim();
+  const fec = document.getElementById('p-fec').value.trim();
+  const msg = document.getElementById('p-msg');
+
+  if (!nom) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '⚠️ Por favor escribe tu nombre completo antes de enviar.';
+    return;
+  }
+
+  let lista = [];
+  if (emoSel) lista.push('• Emoción elegida: ' + emoSel);
+  if (intSel) lista.push('• Intensidad (0-10): ' + intSel);
+  document.querySelectorAll('.hoja textarea, .hoja input[type="text"]').forEach(el => {
+    if (el.id === 'p-nom' || el.id === 'p-fec' || el.id === 'nombre-top') return;
+    const v = el.value.trim();
+    if (v) {
+      const lbl = el.previousElementSibling ? el.previousElementSibling.innerText : (el.placeholder || el.id);
+      lista.push('• ' + lbl + ': ' + v);
+    }
+  });
+
+  const form = document.getElementById('f-mail');
+  form.action = 'https://formsubmit' + '.co/' + 'docangelica2411' + '@' + 'gmail.com';
+  document.getElementById('m-sub').value = 'Taller 1 Completado — ' + nom;
+  document.getElementById('m-nom').value = nom;
+  document.getElementById('m-fec').value = fec;
+  document.getElementById('m-res').value = lista.join('\n') || 'Taller enviado';
+  form.submit();
+
+  msg.style.color = '#0f766e';
+  msg.textContent = '✅ ¡Taller enviado al correo! Abriendo aviso en WhatsApp...';
+
+  const waTxt = encodeURIComponent('Hola Angélica, soy *' + nom + '*. Acabo de completar y enviar a tu correo el *Taller 1: Mis pensamientos y emociones* (Fecha: ' + fec + '). ✨');
+  window.open('https://api.whatsapp' + '.com/send?phone=573112719022&text=' + waTxt, '_blank');
+}
+</script>
+</body>
+</html>
